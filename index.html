@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Поздравление с 8 Марта</title>
+
+<style>
+body{
+ font-family: Arial, sans-serif;
+ text-align: center;
+ background: linear-gradient(135deg,#ffc0cb,#ffe4e1);
+ margin:0;
+ padding:0;
+}
+
+header{
+ background:#ff4da6;
+ color:white;
+ padding:20px;
+ font-size:28px;
+}
+
+.контейнер{
+ padding: 30px;
+}
+
+.card{
+ background:white;
+ margin:15px auto;
+ padding:20px;
+ width:60%;
+ border-radius:15px;
+ box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+ padding:12px 20px;
+ margin:10px;
+ border:none;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.btn1{background:#ff69b4;color:white;}
+.btn2{background:#ff1493;color:white;}
+.btn-reset{background:#444;color:white;}
+
+.result{
+ font-size:20px;
+ margin-top:15px;
+ min-height:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌷 С 8 Марта! 🌷</header>
+
+<div class="container">
+
+<div класс="карточка">
+<h2>Поздравления</h2>
+<p>💐 Мама — спасибо за твою любовь, заботу и тепло!</p>
+<p>🌸 Бабушка — ты наша мудрость и вдохновение!</p>
+<p>🌷 Сестра — оставайся такой же яркой, доброй и весёлой!</p>
+</div>
+
+<div класс="карточка">
+<h2>Комплименты</h2>
+<кнопка класс="btn1" нажать="комплимент()">Сказать комплимент</кнопка>
+<div класс="результат" ID="комплимент"></div>
+</div>
+
+<div класс="карточка">
+<h2>Пожелания</h2>
+<кнопка класс="btn2" нажать="желание()">Получить пожелание</кнопка>
+<div класс="результат" ID="желание"></div>
+</div>
+
+<div class="card">
+<button class="btn-reset" onclick="resetAll()">🌸 Сбросить</button>
+</div>
+
+</div>
+
+<script>
+
+let compliments = [
+"Ты сегодня особенно прекрасна!",
+"Твоя улыбка делает мир ярче!",
+"Ты невероятно добрая и заботливая!",
+"Ты вдохновляешь окружающих!",
+"Ты просто великолепна!"
+];
+
+let wishes = [
+"Желаю счастья, любви и весеннего настроения!",
+"Пусть каждый день приносит радость!",
+"Пусть сбываются все мечты!",
+"Пусть жизнь будет наполнена цветами и улыбками!",
+"Пусть удача всегда будет рядом!"
+];
+
+function compliment(){
+let random = compliments[Math.floor(Math.random()*compliments.length)];
+document.getElementById("compliment").innerText = random;
+}
+
+function wish(){
+let random = wishes[Math.floor(Math.random()*wishes.length)];
+document.getElementById("wish").innerText = random;
+}
+
+function resetAll(){
+document.getElementById("compliment").innerText = "";
+document.getElementById("wish").innerText = "";
+}
+
+</script>
+
+</body>
+</html>
